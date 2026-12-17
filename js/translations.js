@@ -6,7 +6,7 @@
 const TRANSLATIONS = {
   es: {
     meta: {
-      title: 'Juan Holguín — Desarrollador de Software e Ingeniero de Producto',
+      title: 'Juan Camilo Holguín — Desarrollo Web, Aplicaciones y Soluciones Digitales',
     },
     nav: {
       ariaLabel: 'Navegación principal',
@@ -24,8 +24,8 @@ const TRANSLATIONS = {
     hero: {
       ariaLabel: 'Introducción',
       badge: 'Disponible para roles de Software y Producto',
-      title: 'Ingeniería de sistemas resilientes con precisión de producto.',
-      lead: 'Juan Holguín — Estudiante de Ingeniería de Sistemas, desarrollador de software y diseñador UI/UX en Medellín, Colombia. Construyendo plataformas web full-stack, simulaciones urbanas e interfaces de alta precisión.',
+      title: 'Juan Camilo Holguín — Desarrollo Web, Aplicaciones y Soluciones Digitales',
+      lead: 'Estudiante de Ingeniería de Sistemas enfocado en construir software funcional, claro y centrado en el usuario.',
       ctaPrimary: 'Explorar Proyectos',
       ctaSecondary: 'GitHub @JuanCHolguin',
       metaLocation: 'Medellín, CO · UTC-5',
@@ -44,8 +44,8 @@ const TRANSLATIONS = {
     terminal: {
       whoami: [
         '<p class="text-primary-ink"><span class="text-accent-primary">$</span> whoami</p>',
-        '<p>Juan Holguín — Ingeniería de Sistemas y UX de Producto.</p>',
-        '<p>Enfoque: Apps web escalables, motores de simulación y sistemas de diseño.</p>',
+        '<p>Juan Camilo Holguín — Ingeniería de Sistemas.</p>',
+        '<p>Enfoque: Desarrollo web, aplicaciones y soluciones digitales claras.</p>',
         '<p class="text-accent-secondary">→ Presiona Ctrl+K en cualquier lugar para navegar comandos.</p>',
       ],
       stack: [
@@ -68,7 +68,7 @@ const TRANSLATIONS = {
       filters: {
         all: 'Todos',
         fullstack: 'Web Full-Stack',
-        python: 'Python y Simulación',
+        python: 'Python y Flask',
         ux: 'Sistemas UI/UX',
       },
       tabs: {
@@ -83,6 +83,19 @@ const TRANSLATIONS = {
         repoPrivate: 'Privado',
         presentationBtn: 'Ver Presentación',
         comingSoon: 'Próximamente',
+        showDetails: 'Ver detalles del flujo',
+        hideDetails: 'Ocultar detalles',
+      },
+      gallery: {
+        prevAria: 'Pantalla anterior',
+        nextAria: 'Pantalla siguiente',
+        expandBtn: 'Ampliar',
+        openGalleryBtn: 'Ver Galería',
+        closeAria: 'Cerrar galería',
+        screenLabel: 'Pantalla',
+        fallbackTitle: 'Vista previa no disponible',
+        fallbackHint: 'Verifica la ruta de la imagen en assets/img/veterinaria/.',
+        lightboxHint: '← → Navegar · ESC Cerrar',
       },
       empty: {
         title: 'No hay proyectos visibles en esta categoría todavía.',
@@ -122,27 +135,31 @@ const TRANSLATIONS = {
     contact: {
       eyebrow: 'CONTACTO · MEDELLÍN, COLOMBIA',
       heading: 'Construyamos algo preciso.',
-      desc: 'Abierto a prácticas en ingeniería de software, roles de producto full-stack y colaboraciones en sistemas UI/UX.',
+      desc: 'Disponible para desarrollo web, aplicaciones a medida, prácticas en ingeniería de software y colaboraciones en sistemas UI/UX.',
+      emailLabel: 'Correo',
+      phoneLabel: 'Celular',
       emailBtn: 'Enviar Correo',
+      phoneBtn: 'Llamar · 313 704 3728',
       githubBtn: 'GitHub',
       paletteBtn: 'Paleta de Comandos',
     },
     footer: {
-      copyright: '© 2026 Juan Holguín · Medellín, Colombia',
+      copyright: '© 2026 Juan Camilo Holguín · Medellín, Colombia',
       tagline: 'Sistema Dual Dark/Light · ES/EN · Ctrl+K Listo',
     },
     palette: {
       title: 'Paleta de Comandos',
-      placeholder: 'Ir a proyecto, stack, idioma o tema...',
+      placeholder: 'Ir a proyecto, stack, contacto, idioma o tema...',
       searchAria: 'Buscar comandos',
       closeAria: 'Cerrar paleta de comandos',
       empty: 'No se encontraron comandos para tu búsqueda.',
       footerHint: '↑↓ Navegar · ↵ Seleccionar · ESC Cerrar',
-      footerBrand: 'Portafolio Juan Holguín',
+      footerBrand: 'Portafolio Juan Camilo Holguín',
       types: {
         section: 'Sección',
         bento: 'Bento',
         action: 'Acción',
+        contact: 'Contacto',
         filter: 'Filtro',
         lang: 'Idioma',
         theme: 'Tema',
@@ -150,10 +167,13 @@ const TRANSLATIONS = {
       commands: {
         viewProjects: 'Ver Proyectos Destacados',
         inspectStack: 'Inspeccionar Capacidades y Stack',
-        contactMe: 'Contactar / Contratar a Juan Holguín',
+        contactMe: 'Contactar a Juan Camilo Holguín',
+        sendEmail: 'Correo: hinkelamerth@gmail.com',
+        callPhone: 'Celular: 313 704 3728',
         filterAll: 'Filtrar: Todos los Proyectos',
         filterFullstack: 'Filtrar: Web Full-Stack',
-        filterPython: 'Filtrar: CityPulse (Python y Simulación)',
+        filterPython: 'Filtrar: Python y Flask (¡No Caiga Pues!)',
+        filterUx: 'Filtrar: UI/UX (Patitas)',
         toggleLang: 'Cambiar Idioma: Español ↔ English (ES | EN)',
         toggleTheme: 'Cambiar Tema: Oscuro ↔ Claro',
       },
@@ -162,7 +182,7 @@ const TRANSLATIONS = {
 
   en: {
     meta: {
-      title: 'Juan Holguín — Software Developer & Product Engineer',
+      title: 'Juan Camilo Holguín — Web, App & Digital Solutions Development',
     },
     nav: {
       ariaLabel: 'Primary Navigation',
@@ -180,8 +200,8 @@ const TRANSLATIONS = {
     hero: {
       ariaLabel: 'Introduction',
       badge: 'Available for Software & Product Roles',
-      title: 'Engineering resilient systems with product-grade craft.',
-      lead: 'Juan Holguín — Systems Engineering student, software developer, and UI/UX designer in Medellín, Colombia. Building full-stack web platforms, urban simulations, and high-precision interfaces.',
+      title: 'Juan Camilo Holguín — Web, App & Digital Solutions Development',
+      lead: 'Systems Engineering student focused on building practical, reliable software and clear user experiences.',
       ctaPrimary: 'Explore Live Projects',
       ctaSecondary: 'GitHub @JuanCHolguin',
       metaLocation: 'Medellín, CO · UTC-5',
@@ -200,8 +220,8 @@ const TRANSLATIONS = {
     terminal: {
       whoami: [
         '<p class="text-primary-ink"><span class="text-accent-primary">$</span> whoami</p>',
-        '<p>Juan Holguín — Systems Engineering &amp; Product UX.</p>',
-        '<p>Focus: Scalable web apps, simulation engines &amp; design systems.</p>',
+        '<p>Juan Camilo Holguín — Systems Engineering.</p>',
+        '<p>Focus: Web development, apps &amp; clear digital solutions.</p>',
         '<p class="text-accent-secondary">→ Press Ctrl+K anywhere to navigate commands.</p>',
       ],
       stack: [
@@ -224,7 +244,7 @@ const TRANSLATIONS = {
       filters: {
         all: 'All',
         fullstack: 'Full-Stack Web',
-        python: 'Python & Simulation',
+        python: 'Python & Flask',
         ux: 'UI/UX Systems',
       },
       tabs: {
@@ -239,6 +259,19 @@ const TRANSLATIONS = {
         repoPrivate: 'Private',
         presentationBtn: 'Presentation',
         comingSoon: 'Coming Soon',
+        showDetails: 'Show flow details',
+        hideDetails: 'Hide details',
+      },
+      gallery: {
+        prevAria: 'Previous screen',
+        nextAria: 'Next screen',
+        expandBtn: 'Expand',
+        openGalleryBtn: 'View Gallery',
+        closeAria: 'Close gallery',
+        screenLabel: 'Screen',
+        fallbackTitle: 'Preview unavailable',
+        fallbackHint: 'Check the image path under assets/img/veterinaria/.',
+        lightboxHint: '← → Navigate · ESC Close',
       },
       empty: {
         title: 'No visible projects in this category yet.',
@@ -278,27 +311,31 @@ const TRANSLATIONS = {
     contact: {
       eyebrow: 'CONTACT · MEDELLÍN, COLOMBIA',
       heading: "Let's build something precise.",
-      desc: 'Open to software engineering internships, full-stack product roles, and UI/UX systems collaborations.',
+      desc: 'Available for web development, custom applications, software engineering internships, and UI/UX systems collaborations.',
+      emailLabel: 'Email',
+      phoneLabel: 'Phone',
       emailBtn: 'Send Email',
+      phoneBtn: 'Call · 313 704 3728',
       githubBtn: 'GitHub',
       paletteBtn: 'Command Palette',
     },
     footer: {
-      copyright: '© 2026 Juan Holguín · Medellín, Colombia',
+      copyright: '© 2026 Juan Camilo Holguín · Medellín, Colombia',
       tagline: 'Dual Dark/Light System · ES/EN · Ctrl+K Ready',
     },
     palette: {
       title: 'Command Palette',
-      placeholder: 'Jump to project, stack, language, or theme...',
+      placeholder: 'Jump to project, stack, contact, language, or theme...',
       searchAria: 'Search commands',
       closeAria: 'Close Command Palette',
       empty: 'No commands match your search.',
       footerHint: '↑↓ Navigate · ↵ Select · ESC Close',
-      footerBrand: 'Juan Holguín Portfolio',
+      footerBrand: 'Juan Camilo Holguín Portfolio',
       types: {
         section: 'Section',
         bento: 'Bento',
         action: 'Action',
+        contact: 'Contact',
         filter: 'Filter',
         lang: 'Language',
         theme: 'Theme',
@@ -306,10 +343,13 @@ const TRANSLATIONS = {
       commands: {
         viewProjects: 'View Featured Projects',
         inspectStack: 'Inspect Capabilities & Stack',
-        contactMe: 'Contact / Hire Juan Holguín',
+        contactMe: 'Contact Juan Camilo Holguín',
+        sendEmail: 'Email: hinkelamerth@gmail.com',
+        callPhone: 'Phone: 313 704 3728',
         filterAll: 'Filter: All Projects',
         filterFullstack: 'Filter: Full-Stack Web',
-        filterPython: 'Filter: CityPulse (Python & Simulation)',
+        filterPython: 'Filter: Python & Flask (¡No Caiga Pues!)',
+        filterUx: 'Filter: UI/UX (Patitas)',
         toggleLang: 'Switch Language: Español ↔ English (ES | EN)',
         toggleTheme: 'Toggle Theme: Dark ↔ Light',
       },

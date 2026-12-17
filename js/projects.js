@@ -171,79 +171,137 @@ const PROJECTS = [
     },
   },
   {
-    id: 'citypulse',
+    id: 'patitas',
     visible: true,
-    category: 'python',
-    year: '2025',
-    accent: 'secondary',
+    category: 'ux',
+    year: '2026',
+    accent: 'primary',
+    collapsible: true,
     categoryLabel: {
-      es: 'PYTHON Y SIMULACIÓN · 2025',
-      en: 'PYTHON & SIMULATION · 2025',
+      es: 'DISEÑO GRÁFICO PUBLICITARIO · UI/UX · GUARDERÍA Y TRANSPORTE',
+      en: 'ADVERTISING GRAPHIC DESIGN · UI/UX · DAYCARE & PICKUP',
     },
     title: {
-      es: 'CityPulse — Simulador de Tráfico Medellín',
-      en: 'CityPulse — Medellín Traffic Simulator',
+      es: 'Patitas — Guardería de Mascotas a Domicilio',
+      en: 'Patitas — Pet Daycare & Door-to-Door Service',
     },
     summary: {
-      es: 'Evaluar cuellos de botella en intersecciones de Medellín requiere telemetría visual. Se diseñó un simulador de tráfico multi-agente en Python y Pygame con máquinas de estado finitas adaptativas para semáforos.',
-      en: 'Evaluating intersection bottlenecks in Medellín requires visual telemetry. Engineered a Python & Pygame multi-agent traffic simulator with adaptive signal state machines.',
+      es: 'Una guardería con transporte a domicilio requiere confianza visual y control operativo. Se diseñó la identidad gráfica publicitaria y el flujo UI/UX para Cliente y Administrador: acceso, registro de mascotas, agenda, rutas, monitoreo y pagos.',
+      en: 'A door-to-door pet daycare needs visual trust and operational clarity. I designed the advertising graphic identity and UI/UX flow for Client and Admin roles covering sign-in, pet profiles, booking, routes, monitoring, and payments.',
     },
     architectureNotes: {
-      es: 'Motor de eventos discretos sobre grafos dirigidos ponderados O(V log V), bucle determinista en Pygame a 60 FPS y controlador FSM para optimizar tiempos de espera.',
-      en: 'Discrete-event engine over weighted directed graphs O(V log V), deterministic 60 FPS Pygame loop, and FSM signal controller optimizing intersection wait times.',
+      es: 'Estructura modular de pantallas diferenciadas por rol (acceso/registro, panel Cliente y panel Administrador), con coherencia gráfica publicitaria, tablas operativas y estados de seguimiento preparados para escalar a frontend y backend.',
+      en: 'Modular role-differentiated screen structure (access/registration, Client dashboard, and Admin dashboard) featuring advertising graphic coherence, operational tables, and save/tracking states ready to scale to frontend and backend.',
     },
-    stack: ['Python 3.12', 'Pygame', 'Graph Algorithms', 'FSM'],
-    demoUrl: 'https://github.com/JuanCHolguin',
-    repoUrl: 'https://github.com/JuanCHolguin',
+    stack: ['Diseño Gráfico Publicitario', 'UI/UX', 'Flujo de Roles', 'Guardería y Transporte'],
+    demoUrl: '',
+    repoUrl: '',
     repoPrivate: false,
     presentationUrl: '',
     media: {
       image: '',
       alt: {
-        es: 'Vista previa de CityPulse Simulador de Tráfico Medellín',
-        en: 'Preview of CityPulse Medellín Traffic Simulator',
+        es: 'Galería de pantallas UI/UX y diseño gráfico de Patitas — Guardería de Mascotas a Domicilio',
+        en: 'UI/UX and graphic design screen gallery for Patitas — Pet Daycare & Door-to-Door Service',
       },
+      gallery: [
+        './assets/img/veterinaria/1.jpg',
+        './assets/img/veterinaria/2.jpg',
+        './assets/img/veterinaria/3.jpg',
+        './assets/img/veterinaria/4.jpg',
+        './assets/img/veterinaria/5.jpg',
+        './assets/img/veterinaria/6.jpg',
+        './assets/img/veterinaria/7.jpg',
+        './assets/img/veterinaria/8.jpg',
+        './assets/img/veterinaria/9.jpg',
+        './assets/img/veterinaria/10.jpg',
+        './assets/img/veterinaria/11.jpg',
+        './assets/img/veterinaria/12.jpg',
+      ],
       uxPreview: {
         headerLeft: {
-          es: 'Av. El Poblado · Tick 60 FPS',
-          en: 'Av. El Poblado · Tick 60 FPS',
+          es: 'FLUJO NAVEGABLE · CLIENTE Y ADMINISTRADOR',
+          en: 'NAVIGABLE FLOW · CLIENT & ADMIN',
         },
         badge: {
-          es: '142 Agentes Activos',
-          en: '142 Agents Active',
+          es: '12 Pantallas UI/UX',
+          en: '12 UI/UX Screens',
         },
         bullets: {
+          es: [],
+          en: [],
+        },
+        collapsibleDetails: {
           es: [
-            'Simulación en tiempo real de corredores viales en Medellín a 60 FPS',
-            'Telemetría visual de flujo vehicular (38.4 km/h promedio) y reducción del 24% en espera',
-            'Control interactivo de fases semafóricas y densidad de tráfico en vivo',
+            {
+              heading: 'Acceso y cuenta',
+              items: [
+                'Inicio de sesión con usuario y contraseña, enlace "¿Olvidaste tu contraseña?", botón de registrarse y creación de cuenta (nombre completo, correo electrónico, teléfono y contraseña).',
+              ],
+            },
+            {
+              heading: 'Rol Cliente (panel de control)',
+              items: [
+                'Registrar mascota (nombre, especie: perro, gato u otro, raza, edad en meses o años, información médica o cuidados especiales y guardar registro).',
+                'Consultar estado de la mascota, agendar guardería/transporte a domicilio y cerrar sesión.',
+              ],
+            },
+            {
+              heading: 'Rol Administrador (panel de gestión)',
+              items: [
+                'Rutas y solicitudes: tabla de gestión con cupos disponibles, ID del servicio, cliente/dueño, mascota, dirección, franja horaria (mañana, tarde o noche), conductor a domicilio, estado (pendiente, asignado o completado) y guardar registro.',
+                'Monitoreo diario: búsqueda de mascota por nombre (nombre e ID), cuidador asignado, control de ingreso, alimentación (mañana o tarde), cuidados especiales (ninguno, medicación especial, no juntar con machos, etc.), notas de actividad del cuidador (jugando en zona verde, comió bien, inicialmente nervioso y luego dormido, o esperando transporte a domicilio) y guardar registro.',
+                'Validación de pagos: módulo de gestión integrado dentro del panel administrativo.',
+              ],
+            },
           ],
           en: [
-            'Real-time simulation of Medellín traffic corridors at 60 FPS',
-            'Live telemetry of traffic flow (38.4 km/h avg) and 24% reduction in wait times',
-            'Interactive control of traffic light phases and live vehicle density',
+            {
+              heading: 'Access & account',
+              items: [
+                'Sign-in with username and password, "Forgot your password?", register trigger, and account creation (full name, email, phone, and password).',
+              ],
+            },
+            {
+              heading: 'Client Role (dashboard)',
+              items: [
+                'Register pet (name, species: dog, cat or other, breed, age in months or years, medical info or special care, and save record).',
+                'Check pet status, schedule daycare and door-to-door transport, and sign out.',
+              ],
+            },
+            {
+              heading: 'Administrator Role (management panel)',
+              items: [
+                'Routes & requests: management table with available slots, service ID, owner/client, pet, address, time slot (morning, afternoon, or evening), home-service driver, status (pending, assigned, or completed), and save record.',
+                'Daily monitoring: search pet by name (displaying name & ID), assigned caretaker, check-in tracking, feeding (morning or afternoon), special care (none, special medication, keep separate from males, etc.), caretaker activity notes (playing in green zone, ate well, initially nervous then asleep, or awaiting home transport), and save record.',
+                'Payment validation: dedicated management module inside the admin dashboard.',
+              ],
+            },
           ],
         },
       },
       archPreview: {
         headerLeft: {
-          es: 'MOTOR DE EVENTOS DISCRETOS',
-          en: 'DISCRETE-EVENT ENGINE',
+          es: 'ARQUITECTURA DE PANTALLAS Y ROLES',
+          en: 'SCREEN & ROLE ARCHITECTURE',
         },
         headerRight: {
-          es: 'O(V log V)',
-          en: 'O(V log V)',
+          es: 'Cliente · Admin · Escalable',
+          en: 'Client · Admin · Scalable',
         },
+        nodes: [
+          { label: 'Acceso / Registro', highlight: false },
+          { label: 'Panel Cliente', highlight: 'primary' },
+          { label: 'Panel Admin', highlight: 'secondary' },
+        ],
         bullets: {
           es: [
-            'Grafo vial dirigido y ponderado para rutas dinámicas de agentes',
-            'Bucle determinista de renderizado y física vehicular en Pygame',
-            'Máquina de estados finitos (FSM) adaptativa para fases semafóricas',
+            'Módulos diferenciados por rol: autenticación y registro, gestión de mascotas/reservas para Cliente y operación de rutas, monitoreo diario y pagos para Administrador.',
+            'Sistema visual publicitario coherente con jerarquía clara, tablas operativas y estados de seguimiento/guardado listos para desarrollo frontend/backend.',
           ],
           en: [
-            'Weighted directed road graph for dynamic agent routing',
-            'Deterministic rendering and vehicle physics loop in Pygame',
-            'Adaptive Finite State Machine (FSM) for traffic signal phases',
+            'Role-differentiated screen modules: authentication/sign-up, Client pet profiles & bookings, and Admin routes, daily monitoring, and payment validation.',
+            'Cohesive advertising visual system with clear hierarchy, operational tables, and tracking/save states ready for frontend/backend engineering.',
           ],
         },
       },

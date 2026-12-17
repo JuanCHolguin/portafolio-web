@@ -20,6 +20,12 @@
     activeFilter: 'all',
     activeTerminalCmd: 'whoami',
     cardModes: new Map(),
+    galleryIndexes: new Map(),
+    expandedDetails: new Set(),
+    lightbox: {
+      projectId: null,
+      index: 0,
+    },
     paletteIndex: 0,
   };
 
@@ -36,6 +42,12 @@
     paletteDialog: document.getElementById('command-palette'),
     paletteInput: document.getElementById('cmd-palette-input'),
     paletteList: document.getElementById('cmd-palette-list'),
+    lightboxDialog: document.getElementById('gallery-lightbox'),
+    lightboxTitle: document.getElementById('lightbox-title'),
+    lightboxCounter: document.getElementById('lightbox-counter'),
+    lightboxCaption: document.getElementById('lightbox-caption'),
+    lightboxImage: document.getElementById('lightbox-image'),
+    lightboxFallback: document.getElementById('lightbox-fallback'),
   };
 
   /**
@@ -163,6 +175,9 @@
     renderTerminal(state.activeTerminalCmd);
     renderProjects();
     renderPaletteCommands();
+    if (dom.lightboxDialog?.open) {
+      updateLightboxView();
+    }
   }
 
   function toggleLanguage() {
@@ -224,10 +239,129 @@
     return `<ul class="panel-bullets">${itemsHtml}</ul>`;
   }
 
+  function renderGalleryViewer(project, lang) {
+    const gallery = project.media?.gallery;
+    if (!Array.isArray(gallery) || gallery.length === 0) return '';
+
+    const total = gallery.length;
+    const currentIndex = Math.max(0, Math.min(state.galleryIndexes.get(project.id) ?? 0, total - 1));
+    state.galleryIndexes.set(project.id, currentIndex);
+
+    const src = gallery[currentIndex];
+    const baseAlt = pickLocalized(project.media?.alt, lang) || pickLocalized(project.title, lang);
+    const screenLabel = `${t('projects.gallery.screenLabel')} ${currentIndex + 1} / ${total}`;
+
+    return `
+      <div class="gallery-viewer" data-gallery-viewer="${escapeHtml(project.id)}">
+        <div class="gallery-stage">
+          <button
+            type="button"
+            class="gallery-image-trigger"
+            data-open-gallery="${escapeHtml(project.id)}"
+            aria-label="${escapeHtml(t('projects.gallery.expandBtn'))} — ${escapeHtml(screenLabel)}"
+          >
+            <img
+              src="${escapeHtml(src)}"
+              alt="${escapeHtml(baseAlt)} (${escapeHtml(screenLabel)})"
+              class="gallery-image"
+              data-gallery-img
+              loading="lazy"
+            >
+            <div class="gallery-fallback" data-gallery-fallback hidden>
+              <span class="material-symbols-outlined icon-24 text-accent-secondary" aria-hidden="true">image_not_supported</span>
+              <span class="font-mono text-xs text-primary-ink">${escapeHtml(t('projects.gallery.fallbackTitle'))}</span>
+              <span class="text-xs text-secondary-ink">${escapeHtml(t('projects.gallery.fallbackHint'))}</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="gallery-nav-group">
+            <button
+              type="button"
+              class="gallery-nav-btn"
+              data-gallery-prev="${escapeHtml(project.id)}"
+              aria-label="${escapeHtml(t('projects.gallery.prevAria'))}"
+            >
+              <span class="material-symbols-outlined icon-16" aria-hidden="true">chevron_left</span>
+            </button>
+            <span class="gallery-counter tabular-nums" data-gallery-counter>${currentIndex + 1} / ${total}</span>
+            <button
+              type="button"
+              class="gallery-nav-btn"
+              data-gallery-next="${escapeHtml(project.id)}"
+              aria-label="${escapeHtml(t('projects.gallery.nextAria'))}"
+            >
+              <span class="material-symbols-outlined icon-16" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="gallery-expand-btn"
+            data-open-gallery="${escapeHtml(project.id)}"
+          >
+            <span class="material-symbols-outlined icon-14" aria-hidden="true">zoom_in</span>
+            <span>${escapeHtml(t('projects.gallery.expandBtn'))}</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCollapsibleDetails(project, lang) {
+    const groups = pickLocalized(project.media?.uxPreview?.collapsibleDetails, lang);
+    if (!project.collapsible || !Array.isArray(groups) || groups.length === 0) {
+      return '';
+    }
+
+    const isExpanded = state.expandedDetails.has(project.id);
+    const btnLabel = isExpanded ? t('projects.card.hideDetails') : t('projects.card.showDetails');
+
+    const groupsHtml = groups
+      .map((group) => `
+        <section class="flow-detail-card">
+          <h4 class="flow-detail-title">${escapeHtml(group.heading)}</h4>
+          ${renderPanelBullets(group.items, 'check_circle', 'text-accent-primary')}
+        </section>
+      `)
+      .join('');
+
+    return `
+      <div class="flow-toggle-row">
+        <button
+          type="button"
+          class="flow-toggle-btn"
+          data-toggle-details="${escapeHtml(project.id)}"
+          aria-expanded="${isExpanded ? 'true' : 'false'}"
+        >
+          <span data-details-label>${escapeHtml(btnLabel)}</span>
+          <span class="material-symbols-outlined icon-16 flow-toggle-chevron" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+      <div class="flow-details-panel" data-details-panel="${escapeHtml(project.id)}" ${isExpanded ? '' : 'hidden'}>
+        <div class="flow-details-grid">${groupsHtml}</div>
+      </div>
+    `;
+  }
+
   function renderUxPanel(project, lang) {
     const media = project.media || {};
     const ux = media.uxPreview || {};
     const bullets = pickLocalized(ux.bullets, lang);
+    const hasGallery = Array.isArray(media.gallery) && media.gallery.length > 0;
+
+    if (hasGallery) {
+      return `
+        <div class="panel-header">
+          <span class="font-mono text-xs text-primary-ink">${escapeHtml(pickLocalized(ux.headerLeft || project.title, lang))}</span>
+          <span class="panel-badge panel-badge-primary">${escapeHtml(pickLocalized(ux.badge, lang) || project.year || '')}</span>
+        </div>
+        ${renderGalleryViewer(project, lang)}
+        ${renderPanelBullets(bullets, 'check_circle', 'text-accent-primary')}
+        ${renderCollapsibleDetails(project, lang)}
+      `;
+    }
 
     if (media.image) {
       const alt = escapeHtml(pickLocalized(media.alt, lang) || pickLocalized(project.title, lang));
@@ -282,16 +416,22 @@
   }
 
   function renderCardFooter(project) {
-    const demoHref = project.demoUrl || project.liveUrl || '';
-    const repoHref = project.repoUrl || '';
+    const demoHref = (project.demoUrl || project.liveUrl || '').trim();
+    const repoHref = (project.repoUrl || '').trim();
     const presentationHref = (project.presentationUrl || '').trim();
+    const galleryCount = Array.isArray(project.media?.gallery) ? project.media.gallery.length : 0;
 
     const demoButton = demoHref
       ? `<a href="${escapeHtml(demoHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <span>${escapeHtml(t('projects.card.demoBtn'))}</span>
           <span class="material-symbols-outlined icon-16" aria-hidden="true">open_in_new</span>
         </a>`
-      : '';
+      : galleryCount > 0
+        ? `<button type="button" class="btn btn-primary" data-open-gallery="${escapeHtml(project.id)}">
+            <span class="material-symbols-outlined icon-16" aria-hidden="true">photo_library</span>
+            <span>${escapeHtml(t('projects.gallery.openGalleryBtn'))} (${galleryCount})</span>
+          </button>`
+        : '';
 
     const privateBadge = project.repoPrivate
       ? `<span class="repo-private-pill" title="${escapeHtml(t('projects.card.repoPrivate'))}">
@@ -454,6 +594,26 @@
         run: () => scrollToSection('#contact'),
       },
       {
+        id: 'contact-email',
+        icon: 'alternate_email',
+        accent: 'primary',
+        label: t('palette.commands.sendEmail'),
+        type: t('palette.types.contact'),
+        run: () => {
+          window.location.href = 'mailto:hinkelamerth@gmail.com';
+        },
+      },
+      {
+        id: 'contact-phone',
+        icon: 'call',
+        accent: 'secondary',
+        label: t('palette.commands.callPhone'),
+        type: t('palette.types.contact'),
+        run: () => {
+          window.location.href = 'tel:+573137043728';
+        },
+      },
+      {
         id: 'filter-all',
         icon: 'apps',
         accent: 'primary',
@@ -483,6 +643,17 @@
         type: t('palette.types.filter'),
         run: () => {
           applyFilter('python');
+          scrollToSection('#projects');
+        },
+      },
+      {
+        id: 'filter-ux',
+        icon: 'palette',
+        accent: 'primary',
+        label: t('palette.commands.filterUx'),
+        type: t('palette.types.filter'),
+        run: () => {
+          applyFilter('ux');
           scrollToSection('#projects');
         },
       },
@@ -592,6 +763,150 @@
   }
 
   /* ========================================================================
+     5b. Galería Interactiva en Tarjeta y Lightbox
+     ======================================================================== */
+
+  function getProjectById(projectId) {
+    return PROJECTS.find((item) => item.id === projectId);
+  }
+
+  function toggleProjectDetails(projectId) {
+    if (!projectId) return;
+    const willExpand = !state.expandedDetails.has(projectId);
+    if (willExpand) {
+      state.expandedDetails.add(projectId);
+    } else {
+      state.expandedDetails.delete(projectId);
+    }
+
+    const escapedId = CSS.escape(projectId);
+    const btn = dom.projectsGrid?.querySelector(`[data-toggle-details="${escapedId}"]`);
+    const panel = dom.projectsGrid?.querySelector(`[data-details-panel="${escapedId}"]`);
+    const labelEl = btn?.querySelector('[data-details-label]');
+
+    if (btn) btn.setAttribute('aria-expanded', String(willExpand));
+    if (labelEl) {
+      labelEl.textContent = willExpand ? t('projects.card.hideDetails') : t('projects.card.showDetails');
+    }
+    if (panel) panel.hidden = !willExpand;
+  }
+
+  function stepInlineGallery(projectId, delta) {
+    const project = getProjectById(projectId);
+    const gallery = project?.media?.gallery;
+    if (!Array.isArray(gallery) || gallery.length === 0) return;
+
+    const total = gallery.length;
+    const current = state.galleryIndexes.get(projectId) ?? 0;
+    const next = (current + delta + total) % total;
+    state.galleryIndexes.set(projectId, next);
+
+    const viewer = dom.projectsGrid?.querySelector(`[data-gallery-viewer="${CSS.escape(projectId)}"]`);
+    if (!viewer) return;
+
+    const img = viewer.querySelector('[data-gallery-img]');
+    const fallback = viewer.querySelector('[data-gallery-fallback]');
+    const counter = viewer.querySelector('[data-gallery-counter]');
+    const trigger = viewer.querySelector('.gallery-image-trigger');
+
+    const baseAlt = pickLocalized(project.media?.alt, state.lang) || pickLocalized(project.title, state.lang);
+    const screenLabel = `${t('projects.gallery.screenLabel')} ${next + 1} / ${total}`;
+
+    if (counter) counter.textContent = `${next + 1} / ${total}`;
+    if (trigger) trigger.setAttribute('aria-label', `${t('projects.gallery.expandBtn')} — ${screenLabel}`);
+    if (fallback) fallback.hidden = true;
+    if (img) {
+      delete img.dataset.retried;
+      img.hidden = false;
+      img.alt = `${baseAlt} (${screenLabel})`;
+      img.src = gallery[next];
+    }
+  }
+
+  function openLightbox(projectId) {
+    const project = getProjectById(projectId);
+    const gallery = project?.media?.gallery;
+    if (!dom.lightboxDialog || !Array.isArray(gallery) || gallery.length === 0) return;
+
+    state.lightbox.projectId = projectId;
+    state.lightbox.index = state.galleryIndexes.get(projectId) ?? 0;
+    updateLightboxView();
+
+    if (!dom.lightboxDialog.open && typeof dom.lightboxDialog.showModal === 'function') {
+      dom.lightboxDialog.showModal();
+    }
+  }
+
+  function updateLightboxView() {
+    const project = getProjectById(state.lightbox.projectId);
+    const gallery = project?.media?.gallery;
+    if (!project || !Array.isArray(gallery) || gallery.length === 0) return;
+
+    const total = gallery.length;
+    const idx = Math.max(0, Math.min(state.lightbox.index, total - 1));
+    state.lightbox.index = idx;
+    state.galleryIndexes.set(project.id, idx);
+
+    const title = pickLocalized(project.title, state.lang);
+    const baseAlt = pickLocalized(project.media?.alt, state.lang) || title;
+    const screenLabel = `${t('projects.gallery.screenLabel')} ${idx + 1} / ${total}`;
+
+    if (dom.lightboxTitle) dom.lightboxTitle.textContent = title;
+    if (dom.lightboxCounter) dom.lightboxCounter.textContent = `${idx + 1} / ${total}`;
+    if (dom.lightboxCaption) dom.lightboxCaption.textContent = screenLabel;
+    if (dom.lightboxFallback) dom.lightboxFallback.hidden = true;
+
+    if (dom.lightboxImage) {
+      delete dom.lightboxImage.dataset.retried;
+      dom.lightboxImage.hidden = false;
+      dom.lightboxImage.alt = `${baseAlt} (${screenLabel})`;
+      dom.lightboxImage.src = gallery[idx];
+    }
+
+    // Sincroniza también la miniatura de la tarjeta si sigue visible en el DOM
+    stepInlineGallery(project.id, 0);
+  }
+
+  function stepLightbox(delta) {
+    const project = getProjectById(state.lightbox.projectId);
+    const gallery = project?.media?.gallery;
+    if (!Array.isArray(gallery) || gallery.length === 0) return;
+    state.lightbox.index = (state.lightbox.index + delta + gallery.length) % gallery.length;
+    updateLightboxView();
+  }
+
+  function closeLightbox() {
+    if (dom.lightboxDialog?.open) {
+      dom.lightboxDialog.close();
+    }
+  }
+
+  function handleImageError(img) {
+    if (!(img instanceof HTMLImageElement)) return;
+    const rawSrc = img.getAttribute('src') || '';
+
+    if (img.dataset.retried !== 'true') {
+      if (rawSrc.includes('./assets/')) {
+        img.dataset.retried = 'true';
+        img.setAttribute('src', rawSrc.replace('./assets/', './asset/'));
+        return;
+      }
+      if (rawSrc.includes('./asset/')) {
+        img.dataset.retried = 'true';
+        img.setAttribute('src', rawSrc.replace('./asset/', './assets/'));
+        return;
+      }
+    }
+
+    img.hidden = true;
+    const container = img.closest('.gallery-image-trigger, .lightbox-media-frame');
+    const fallback = container?.querySelector('[data-gallery-fallback], #lightbox-fallback');
+    if (fallback) {
+      fallback.hidden = false;
+    }
+  }
+
+  /* ========================================================================
      6. Eventos Globales y Delegación
      ======================================================================== */
 
@@ -625,8 +940,32 @@
       });
     });
 
-    // Delegación dentro del grid de proyectos: tabs UX/Arquitectura y botón reset
+    // Delegación dentro del grid de proyectos: galería, detalles desplegables, tabs UX/Arquitectura y reset
     dom.projectsGrid?.addEventListener('click', (event) => {
+      const toggleDetailsBtn = event.target.closest('[data-toggle-details]');
+      if (toggleDetailsBtn) {
+        toggleProjectDetails(toggleDetailsBtn.getAttribute('data-toggle-details'));
+        return;
+      }
+
+      const prevBtn = event.target.closest('[data-gallery-prev]');
+      if (prevBtn) {
+        stepInlineGallery(prevBtn.getAttribute('data-gallery-prev'), -1);
+        return;
+      }
+
+      const nextBtn = event.target.closest('[data-gallery-next]');
+      if (nextBtn) {
+        stepInlineGallery(nextBtn.getAttribute('data-gallery-next'), 1);
+        return;
+      }
+
+      const openGalleryBtn = event.target.closest('[data-open-gallery]');
+      if (openGalleryBtn) {
+        openLightbox(openGalleryBtn.getAttribute('data-open-gallery'));
+        return;
+      }
+
       const resetBtn = event.target.closest('[data-reset-filter]');
       if (resetBtn) {
         applyFilter('all');
@@ -649,6 +988,41 @@
       tabContainer.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
         panel.hidden = panel.getAttribute('data-tab-panel') !== targetMode;
       });
+    });
+
+    // Manejo seguro de errores de carga en imágenes de galería y lightbox
+    document.addEventListener(
+      'error',
+      (event) => {
+        if (event.target instanceof HTMLImageElement) {
+          handleImageError(event.target);
+        }
+      },
+      true
+    );
+
+    // Controles del Lightbox de galería
+    document.querySelectorAll('[data-close-lightbox]').forEach((btn) => {
+      btn.addEventListener('click', closeLightbox);
+    });
+    document.querySelectorAll('[data-lightbox-prev]').forEach((btn) => {
+      btn.addEventListener('click', () => stepLightbox(-1));
+    });
+    document.querySelectorAll('[data-lightbox-next]').forEach((btn) => {
+      btn.addEventListener('click', () => stepLightbox(1));
+    });
+    dom.lightboxDialog?.addEventListener('click', (event) => {
+      if (event.target === dom.lightboxDialog) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!dom.lightboxDialog?.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepLightbox(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepLightbox(1);
+      }
     });
 
     // Paleta de comandos: apertura, cierre, búsqueda y teclado

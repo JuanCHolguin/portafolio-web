@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juan Holguín — Desarrollador de Software e Ingeniero de Producto</title>
+  <title>Juan Camilo Holguín — Desarrollo Web, Aplicaciones y Soluciones Digitales</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script>
     (function () {
@@ -34,7 +34,7 @@
       <nav class="navbar" aria-label="Navegación principal" data-i18n-aria="nav.ariaLabel">
         <a href="#top" class="brand-link">
           <span class="brand-badge">JH</span>
-          <span class="brand-name">Juan Holguín</span>
+          <span class="brand-name">Juan Camilo Holguín</span>
         </a>
 
         <div class="nav-links">
@@ -98,11 +98,11 @@
           </span>
 
           <h1 class="hero-title" data-i18n="hero.title">
-            Ingeniería de sistemas resilientes con precisión de producto.
+            Juan Camilo Holguín — Desarrollo Web, Aplicaciones y Soluciones Digitales
           </h1>
 
           <p class="hero-lead" data-i18n="hero.lead">
-            Juan Holguín — Estudiante de Ingeniería de Sistemas, desarrollador de software y diseñador UI/UX en Medellín, Colombia. Construyendo plataformas web full-stack, simulaciones urbanas e interfaces de alta precisión.
+            Estudiante de Ingeniería de Sistemas enfocado en construir software funcional, claro y centrado en el usuario.
           </p>
 
           <div class="hero-cta-group">
@@ -184,7 +184,7 @@
           <div role="group" class="filter-group" aria-label="Filtrar proyectos por categoría" data-i18n-aria="projects.filterAria">
             <button type="button" class="filter-pill" data-filter-category="all" aria-pressed="true" data-i18n="projects.filters.all">Todos</button>
             <button type="button" class="filter-pill" data-filter-category="fullstack" aria-pressed="false" data-i18n="projects.filters.fullstack">Web Full-Stack</button>
-            <button type="button" class="filter-pill" data-filter-category="python" aria-pressed="false" data-i18n="projects.filters.python">Python y Simulación</button>
+            <button type="button" class="filter-pill" data-filter-category="python" aria-pressed="false" data-i18n="projects.filters.python">Python y Flask</button>
             <button type="button" class="filter-pill" data-filter-category="ux" aria-pressed="false" data-i18n="projects.filters.ux">Sistemas UI/UX</button>
           </div>
         </div>
@@ -297,14 +297,28 @@
           <span class="project-eyebrow text-accent-primary" data-i18n="contact.eyebrow">CONTACTO · MEDELLÍN, COLOMBIA</span>
           <h2 id="contact-heading" class="section-title" data-i18n="contact.heading">Construyamos algo preciso.</h2>
           <p class="section-subtitle" data-i18n="contact.desc">
-            Abierto a prácticas en ingeniería de software, roles de producto full-stack y colaboraciones en sistemas UI/UX.
+            Disponible para desarrollo web, aplicaciones a medida, prácticas en ingeniería de software y colaboraciones en sistemas UI/UX.
           </p>
+          <div class="contact-meta-list">
+            <a href="mailto:hinkelamerth@gmail.com" class="contact-meta-link">
+              <span class="material-symbols-outlined icon-16 text-accent-primary" aria-hidden="true">mail</span>
+              <span>hinkelamerth@gmail.com</span>
+            </a>
+            <a href="tel:+573137043728" class="contact-meta-link tabular-nums">
+              <span class="material-symbols-outlined icon-16 text-accent-secondary" aria-hidden="true">call</span>
+              <span>313 704 3728</span>
+            </a>
+          </div>
         </div>
 
         <div class="contact-actions">
-          <a href="mailto:juan.holguin@example.com" class="btn btn-primary">
+          <a href="mailto:hinkelamerth@gmail.com" class="btn btn-primary">
             <span class="material-symbols-outlined icon-18" aria-hidden="true">mail</span>
             <span data-i18n="contact.emailBtn">Enviar Correo</span>
+          </a>
+          <a href="tel:+573137043728" class="btn btn-secondary">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">call</span>
+            <span data-i18n="contact.phoneBtn">Llamar · 313 704 3728</span>
           </a>
           <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="contact.githubBtn">
             GitHub
@@ -320,7 +334,12 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span data-i18n="footer.copyright">© 2026 Juan Holguín · Medellín, Colombia</span>
+        <span data-i18n="footer.copyright">© 2026 Juan Camilo Holguín · Medellín, Colombia</span>
+        <div class="footer-links">
+          <a href="mailto:hinkelamerth@gmail.com" class="footer-link">hinkelamerth@gmail.com</a>
+          <span aria-hidden="true">·</span>
+          <a href="tel:+573137043728" class="footer-link tabular-nums">313 704 3728</a>
+        </div>
         <span data-i18n="footer.tagline">Sistema Dual Dark/Light · ES/EN · Ctrl+K Listo</span>
       </div>
     </footer>
@@ -355,7 +374,62 @@
 
     <footer class="palette-footer">
       <span data-i18n="palette.footerHint">↑↓ Navegar · ↵ Seleccionar · ESC Cerrar</span>
-      <span data-i18n="palette.footerBrand">Portafolio Juan Holguín</span>
+      <span data-i18n="palette.footerBrand">Portafolio Juan Camilo Holguín</span>
+    </footer>
+  </dialog>
+
+  <!-- Project Gallery Lightbox Modal -->
+  <dialog id="gallery-lightbox" class="gallery-lightbox" aria-labelledby="lightbox-title">
+    <header class="lightbox-header">
+      <div class="lightbox-title-group">
+        <span id="lightbox-counter" class="panel-badge panel-badge-primary tabular-nums">1 / 12</span>
+        <h2 id="lightbox-title" class="lightbox-title">Patitas</h2>
+      </div>
+      <button
+        type="button"
+        class="palette-close-btn"
+        data-close-lightbox
+        aria-label="Cerrar galería"
+        data-i18n-aria="projects.gallery.closeAria"
+      >
+        ESC
+      </button>
+    </header>
+
+    <div class="lightbox-stage">
+      <button
+        type="button"
+        class="lightbox-nav-btn"
+        data-lightbox-prev
+        aria-label="Pantalla anterior"
+        data-i18n-aria="projects.gallery.prevAria"
+      >
+        <span class="material-symbols-outlined icon-24" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <div class="lightbox-media-frame">
+        <img id="lightbox-image" class="lightbox-image" src="" alt="">
+        <div id="lightbox-fallback" class="gallery-fallback" hidden>
+          <span class="material-symbols-outlined icon-24 text-accent-secondary" aria-hidden="true">image_not_supported</span>
+          <span class="font-mono text-xs text-primary-ink" data-i18n="projects.gallery.fallbackTitle">Vista previa no disponible</span>
+          <span class="text-xs text-secondary-ink" data-i18n="projects.gallery.fallbackHint">Verifica la ruta de la imagen en assets/img/veterinaria/.</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="lightbox-nav-btn"
+        data-lightbox-next
+        aria-label="Pantalla siguiente"
+        data-i18n-aria="projects.gallery.nextAria"
+      >
+        <span class="material-symbols-outlined icon-24" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <footer class="lightbox-footer">
+      <span id="lightbox-caption" class="font-mono text-xs text-primary-ink">Pantalla 1 / 12</span>
+      <span class="font-mono text-xs text-secondary-ink" data-i18n="projects.gallery.lightboxHint">← → Navegar · ESC Cerrar</span>
     </footer>
   </dialog>
 </body>
