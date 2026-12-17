@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juan Holguín — Desarrollador de Software e Ingeniero de Producto</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (err) {
+        // Ignore storage access errors in restricted environments
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Floating Glassmorphic Navbar -->
+    <header class="site-header">
+      <nav class="navbar" aria-label="Navegación principal" data-i18n-aria="nav.ariaLabel">
+        <a href="#top" class="brand-link">
+          <span class="brand-badge">JH</span>
+          <span class="brand-name">Juan Holguín</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#projects" class="nav-link" data-i18n="nav.projects">Proyectos</a>
+          <a href="#architecture" class="nav-link" data-i18n="nav.architecture">Arquitectura</a>
+          <a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
+          <a href="#contact" class="nav-link" data-i18n="nav.contact">Contacto</a>
+        </div>
+
+        <div class="nav-actions">
+          <!-- Language Toggle (ES | EN) -->
+          <button
+            type="button"
+            id="lang-toggle"
+            class="lang-toggle"
+            aria-label="Cambiar idioma entre Español e Inglés"
+            data-i18n-aria="nav.langSwitchAria"
+          >
+            <span class="lang-option is-active" data-lang-indicator="es">ES</span>
+            <span aria-hidden="true" class="text-secondary-ink">|</span>
+            <span class="lang-option" data-lang-indicator="en">EN</span>
+          </button>
+
+          <!-- Theme Toggle (Sun / Moon) -->
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Cambiar a modo claro"
+            aria-pressed="false"
+          >
+            <span class="material-symbols-outlined icon-18" id="theme-toggle-icon" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- Command Palette Trigger -->
+          <button
+            type="button"
+            class="palette-trigger"
+            data-open-palette
+            aria-label="Abrir paleta de comandos"
+            data-i18n-aria="nav.openPaletteAria"
+          >
+            <span class="material-symbols-outlined icon-16" aria-hidden="true">search</span>
+            <span class="palette-trigger-label" data-i18n="nav.search">Buscar</span>
+            <kbd class="kbd-badge">Ctrl+K</kbd>
+          </button>
+
+          <a href="#contact" class="btn btn-primary btn-pill nav-cta" data-i18n="nav.cta">Contactar</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="main-container">
+
+      <!-- Hero Section -->
+      <section class="hero-section" aria-label="Introducción" data-i18n-aria="hero.ariaLabel">
+        <div class="hero-copy">
+          <span class="status-chip">
+            <span class="dot-indicator" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Disponible para roles de Software y Producto</span>
+          </span>
+
+          <h1 class="hero-title" data-i18n="hero.title">
+            Ingeniería de sistemas resilientes con precisión de producto.
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Juan Holguín — Estudiante de Ingeniería de Sistemas, desarrollador de software y diseñador UI/UX en Medellín, Colombia. Construyendo plataformas web full-stack, simulaciones urbanas e interfaces de alta precisión.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaPrimary">Explorar Proyectos</span>
+              <span class="material-symbols-outlined icon-18 btn-icon-arrow" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span class="material-symbols-outlined icon-18 text-secondary-ink" aria-hidden="true">code</span>
+              <span data-i18n="hero.ctaSecondary">GitHub @JuanCHolguin</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-row tabular-nums">
+            <span class="hero-meta-item">
+              <span class="material-symbols-outlined icon-16 text-accent-secondary" aria-hidden="true">location_on</span>
+              <span data-i18n="hero.metaLocation">Medellín, CO · UTC-5</span>
+            </span>
+            <span class="hero-meta-item">
+              <span class="material-symbols-outlined icon-16 text-accent-primary" aria-hidden="true">school</span>
+              <span data-i18n="hero.metaDegree">Ingeniería de Sistemas</span>
+            </span>
+            <span class="hero-meta-item">
+              <span class="material-symbols-outlined icon-16 text-secondary-ink" aria-hidden="true">layers</span>
+              <span id="hero-systems-count">2 Sistemas Publicados</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive System Status & Live Terminal Card -->
+        <div class="hero-widget-col">
+          <article class="spotlight-card status-card">
+            <header class="status-card-header">
+              <div class="status-card-title-group">
+                <span class="dot-indicator dot-indicator-lg" aria-hidden="true"></span>
+                <h2 class="status-card-title" data-i18n="statusCard.title">ESTADO DEL SISTEMA Y VISTA EN VIVO</h2>
+              </div>
+              <span class="status-uptime tabular-nums" data-i18n="statusCard.uptime">99.9% UPTIME</span>
+            </header>
+
+            <div class="status-kpi-grid">
+              <div class="status-kpi-box">
+                <span class="status-kpi-label" data-i18n="statusCard.locationLabel">UBICACIÓN</span>
+                <span class="status-kpi-value" data-i18n="statusCard.locationValue">Medellín, CO</span>
+              </div>
+              <div class="status-kpi-box">
+                <span class="status-kpi-label" data-i18n="statusCard.stackLabel">STACK PRINCIPAL</span>
+                <span class="status-kpi-value" data-i18n="statusCard.stackValue">Python · Firebase · JS</span>
+              </div>
+            </div>
+
+            <div class="terminal-box">
+              <div class="terminal-bar">
+                <span class="terminal-prompt-path">juan@medellin:~/portfolio</span>
+                <div class="terminal-cmd-buttons">
+                  <button type="button" class="terminal-cmd-btn is-active" data-term-cmd="whoami">whoami</button>
+                  <button type="button" class="terminal-cmd-btn" data-term-cmd="stack">stack</button>
+                  <button type="button" class="terminal-cmd-btn" data-term-cmd="status">status</button>
+                </div>
+              </div>
+              <div id="hero-terminal-output" class="terminal-output" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Featured Projects (Rendered Dynamically from js/projects.js) -->
+      <section id="projects" aria-labelledby="projects-heading" class="section-block">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <h2 id="projects-heading" class="section-title" data-i18n="projects.heading">Proyectos Destacados</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">
+              Alterna entre Vista Producto / UX y Vista Arquitectura dentro de cada caso de estudio para inspeccionar tanto la interfaz como la ingeniería subyacente.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div role="group" class="filter-group" aria-label="Filtrar proyectos por categoría" data-i18n-aria="projects.filterAria">
+            <button type="button" class="filter-pill" data-filter-category="all" aria-pressed="true" data-i18n="projects.filters.all">Todos</button>
+            <button type="button" class="filter-pill" data-filter-category="fullstack" aria-pressed="false" data-i18n="projects.filters.fullstack">Web Full-Stack</button>
+            <button type="button" class="filter-pill" data-filter-category="python" aria-pressed="false" data-i18n="projects.filters.python">Python y Simulación</button>
+            <button type="button" class="filter-pill" data-filter-category="ux" aria-pressed="false" data-i18n="projects.filters.ux">Sistemas UI/UX</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Projects Grid Container (#architecture anchor preserved) -->
+        <div id="architecture" class="projects-grid" data-projects-grid></div>
+      </section>
+
+      <!-- Capabilities & Stack (Asymmetric Bento Grid) -->
+      <section id="stack" aria-labelledby="stack-heading" class="section-block">
+        <div class="section-heading-group">
+          <h2 id="stack-heading" class="section-title" data-i18n="stack.heading">Capacidades y Stack</h2>
+          <p class="section-subtitle" data-i18n="stack.subtitle">
+            Ingeniería de producto de extremo a extremo: modelado de datos en backend, runtimes web modernos, modelado formal de software y acabado visual.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Bento 1: Backend & Logic -->
+          <article class="spotlight-card bento-card bento-span-7">
+            <header class="bento-header">
+              <div>
+                <span class="project-eyebrow text-accent-primary" data-i18n="stack.bento1.eyebrow">01 · DATOS Y SIMULACIÓN</span>
+                <h3 class="project-title" data-i18n="stack.bento1.title">Backend y Lógica</h3>
+              </div>
+              <span class="material-symbols-outlined icon-24 text-accent-primary" aria-hidden="true">terminal</span>
+            </header>
+            <p class="bento-desc" data-i18n="stack.bento1.desc">
+              Esquemas relacionales estructurados, listeners NoSQL en tiempo real y motores de eventos discretos en Python con transiciones de estado deterministas.
+            </p>
+            <div class="code-snippet-bar">
+              <span><span class="text-accent-primary">def</span> route_order(merchant_id, geo_hash):</span>
+              <span class="text-accent-secondary">Python · SQL</span>
+            </div>
+            <div class="tag-list">
+              <span class="tech-tag tech-tag-strong">Python</span>
+              <span class="tech-tag tech-tag-strong">Firebase</span>
+              <span class="tech-tag tech-tag-strong">SQL</span>
+            </div>
+          </article>
+
+          <!-- Bento 2: Frontend & Web -->
+          <article class="spotlight-card bento-card bento-span-5">
+            <header class="bento-header">
+              <div>
+                <span class="project-eyebrow text-accent-secondary" data-i18n="stack.bento2.eyebrow">02 · WEB INTERACTIVA</span>
+                <h3 class="project-title" data-i18n="stack.bento2.title">Frontend y Web</h3>
+              </div>
+              <span class="material-symbols-outlined icon-24 text-accent-secondary" aria-hidden="true">deployed_code</span>
+            </header>
+            <p class="bento-desc" data-i18n="stack.bento2.desc">
+              Marcado semántico accesible, arquitecturas fluidas con CSS Grid e interacciones rápidas en ES6+ desplegadas globalmente en Vercel Edge.
+            </p>
+            <div class="tag-list">
+              <span class="tech-tag tech-tag-strong">HTML5</span>
+              <span class="tech-tag tech-tag-strong">CSS3</span>
+              <span class="tech-tag tech-tag-strong">JS ES6+</span>
+              <span class="tech-tag tech-tag-strong">Vercel</span>
+            </div>
+          </article>
+
+          <!-- Bento 3: Software Modeling -->
+          <article class="spotlight-card bento-card bento-span-5">
+            <header class="bento-header">
+              <div>
+                <span class="project-eyebrow text-accent-secondary" data-i18n="stack.bento3.eyebrow">03 · RIGOR DE SISTEMAS</span>
+                <h3 class="project-title" data-i18n="stack.bento3.title">Modelado de Software</h3>
+              </div>
+              <span class="material-symbols-outlined icon-24 text-accent-secondary" aria-hidden="true">account_tree</span>
+            </header>
+            <p class="bento-desc" data-i18n="stack.bento3.desc">
+              Traducción de flujos de negocio complejos en modelos de dominio claros, diagramas de procesos y código modular mantenible.
+            </p>
+            <div class="tag-list">
+              <span class="tech-tag tech-tag-strong">UML</span>
+              <span class="tech-tag tech-tag-strong">BPMN</span>
+              <span class="tech-tag tech-tag-strong" data-i18n="stack.bento3.cleanCode">Código Limpio</span>
+            </div>
+          </article>
+
+          <!-- Bento 4: UI/UX & Media -->
+          <article class="spotlight-card bento-card bento-span-7">
+            <header class="bento-header">
+              <div>
+                <span class="project-eyebrow text-accent-primary" data-i18n="stack.bento4.eyebrow">04 · DISEÑO DE PRODUCTO</span>
+                <h3 class="project-title" data-i18n="stack.bento4.title">UI/UX y Media</h3>
+              </div>
+              <span class="material-symbols-outlined icon-24 text-accent-primary" aria-hidden="true">design_services</span>
+            </header>
+            <p class="bento-desc" data-i18n="stack.bento4.desc">
+              Sistemas de diseño tokenizados, disciplina de contraste WCAG AA, ilustración vectorial y narrativa audiovisual para productos técnicos.
+            </p>
+            <div class="bento-metrics-row">
+              <div class="bento-metric-cell text-secondary-ink" data-i18n="stack.bento4.gridMetric">Grilla 12-Col</div>
+              <div class="bento-metric-cell text-accent-primary" data-i18n="stack.bento4.contrastMetric">WCAG AA</div>
+              <div class="bento-metric-cell text-accent-secondary" data-i18n="stack.bento4.motionMetric">Motion 120ms</div>
+            </div>
+            <div class="tag-list">
+              <span class="tech-tag tech-tag-strong">Figma</span>
+              <span class="tech-tag tech-tag-strong">CorelDRAW</span>
+              <span class="tech-tag tech-tag-strong" data-i18n="stack.bento4.audiovisual">Audiovisual</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" aria-labelledby="contact-heading" class="contact-card">
+        <div class="contact-copy">
+          <span class="project-eyebrow text-accent-primary" data-i18n="contact.eyebrow">CONTACTO · MEDELLÍN, COLOMBIA</span>
+          <h2 id="contact-heading" class="section-title" data-i18n="contact.heading">Construyamos algo preciso.</h2>
+          <p class="section-subtitle" data-i18n="contact.desc">
+            Abierto a prácticas en ingeniería de software, roles de producto full-stack y colaboraciones en sistemas UI/UX.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:juan.holguin@example.com" class="btn btn-primary">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">mail</span>
+            <span data-i18n="contact.emailBtn">Enviar Correo</span>
+          </a>
+          <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="contact.githubBtn">
+            GitHub
+          </a>
+          <button type="button" data-open-palette class="btn btn-ghost">
+            <span data-i18n="contact.paletteBtn">Paleta de Comandos</span>
+            <kbd class="kbd-badge">Ctrl+K</kbd>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span data-i18n="footer.copyright">© 2026 Juan Holguín · Medellín, Colombia</span>
+        <span data-i18n="footer.tagline">Sistema Dual Dark/Light · ES/EN · Ctrl+K Listo</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Visual Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <dialog id="command-palette" class="command-palette" aria-labelledby="cmd-palette-title">
+    <header class="palette-header">
+      <span class="material-symbols-outlined icon-20 text-accent-secondary" aria-hidden="true">search</span>
+      <input
+        id="cmd-palette-input"
+        type="text"
+        class="palette-input"
+        placeholder="Ir a proyecto, stack, idioma o tema..."
+        aria-label="Buscar comandos"
+        data-i18n-placeholder="palette.placeholder"
+        data-i18n-aria="palette.searchAria"
+      >
+      <h2 id="cmd-palette-title" class="sr-only" data-i18n="palette.title">Paleta de Comandos</h2>
+      <button
+        type="button"
+        class="palette-close-btn"
+        data-close-palette
+        aria-label="Cerrar paleta de comandos"
+        data-i18n-aria="palette.closeAria"
+      >
+        ESC
+      </button>
+    </header>
+
+    <div id="cmd-palette-list" class="palette-list" role="listbox" aria-label="Comandos"></div>
+
+    <footer class="palette-footer">
+      <span data-i18n="palette.footerHint">↑↓ Navegar · ↵ Seleccionar · ESC Cerrar</span>
+      <span data-i18n="palette.footerBrand">Portafolio Juan Holguín</span>
+    </footer>
+  </dialog>
+</body>
+</html>

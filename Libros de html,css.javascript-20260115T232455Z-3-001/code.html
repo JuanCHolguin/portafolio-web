@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juan Holguín — Software Developer &amp; Product Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#09090B',
+        'on-background': '#F4F4F5',
+        'surface': '#09090B',
+        'on-surface': '#F4F4F5',
+        'surface-container-low': '#0E0E12',
+        'surface-container': '#121216',
+        'surface-container-high': '#18181D',
+        'surface-container-highest': '#1F1F26',
+        'on-surface-variant': '#A1A1AA',
+        'primary': '#10B981',
+        'on-primary': '#09090B',
+        'primary-container': '#003824',
+        'on-primary-container': '#6FFBBE',
+        'secondary': '#38BDF8',
+        'on-secondary': '#09090B',
+        'secondary-container': '#00354A',
+        'on-secondary-container': '#C4E7FF',
+        'outline': '#27272A',
+        'outline-variant': '#1D1D22',
+        'error': '#FF5449',
+        'on-error': '#09090B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.08), transparent 65%);
+      opacity: 0;
+      transition: opacity 180ms ease-out;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Glassmorphic Navbar -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-4xl">
+      <nav aria-label="Primary Navigation" class="flex items-center justify-between gap-4 px-3 py-2 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant">
+        <a href="#top" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-highest border border-outline text-primary font-label text-label-md font-semibold">JH</span>
+          <span class="font-title text-title-md text-on-surface hidden sm:inline">Juan Holguín</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#projects" class="px-3.5 py-2 rounded-full font-body text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="#architecture" class="px-3.5 py-2 rounded-full font-body text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">Architecture</a>
+          <a href="#stack" class="px-3.5 py-2 rounded-full font-body text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">Stack</a>
+          <a href="#contact" class="px-3.5 py-2 rounded-full font-body text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" data-open-palette aria-label="Open Command Palette" class="inline-flex items-center gap-2 min-h-10 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+            <span class="font-label text-label-md hidden sm:inline">Search</span>
+            <kbd class="font-label text-label-md px-1.5 py-0.5 rounded-sm bg-surface-container text-on-surface border border-outline-variant">⌘K</kbd>
+          </button>
+
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-1.5 rounded-full bg-primary text-on-primary font-body font-medium transition-transform duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span data-design-text-token="label-lg">Contact / Hire</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1 w-full max-w-[1280px] mx-auto px-6 lg:px-8 pt-28 pb-20 flex flex-col gap-24">
+
+      <!-- Hero Section (5-Second Value Proposition) -->
+      <section aria-label="Introduction" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-4">
+        <div class="lg:col-span-7 flex flex-col items-start gap-6">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Available for Software &amp; Product Roles</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance min-w-0">
+            Engineering resilient systems with product-grade craft.
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Juan Holguín — Systems Engineering student, software developer, and UI/UX designer in Medellín, Colombia. Building full-stack web platforms, urban simulations, and high-precision interfaces.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-DEFAULT bg-primary text-on-primary font-body font-medium transition-transform duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span data-design-text-token="label-lg">Explore Live Projects</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="group inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline font-body font-medium transition-colors duration-state-change ease-state-change hover:bg-surface-container-highest hover:border-secondary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-secondary" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">GitHub @JuanCHolguin</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 pt-2 text-on-surface-variant font-label text-label-md tabular-nums">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">location_on</span>
+              Medellín, CO · UTC-5
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">school</span>
+              Systems Engineering
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">layers</span>
+              4 Shipped Systems
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive System Status & Live Preview Card -->
+        <div class="lg:col-span-5">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card rounded-lg bg-surface-container border border-outline-variant p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SYSTEM STATUS &amp; LIVE PREVIEW</h2>
+              </div>
+              <span class="font-label text-label-md text-primary tabular-nums">99.9% UPTIME</span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-variant">LOCATION</span>
+                <span class="font-body text-body-md text-on-surface font-medium">Medellín, CO</span>
+              </div>
+              <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-variant">CORE STACK</span>
+                <span class="font-body text-body-md text-on-surface font-medium">Python · Firebase · JS</span>
+              </div>
+            </div>
+
+            <!-- Mini Interactive Terminal Widget -->
+            <div class="rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+              <div class="flex items-center justify-between px-3 py-2 bg-surface-container-high border-b border-outline-variant">
+                <span class="font-label text-label-md text-on-surface-variant">juan@medellin:~/portfolio</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-term-cmd="whoami" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface border border-outline-variant font-label text-label-md hover:border-secondary transition-colors duration-state-change">whoami</button>
+                  <button type="button" data-term-cmd="stack" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-secondary transition-colors duration-state-change">stack</button>
+                  <button type="button" data-term-cmd="status" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-secondary transition-colors duration-state-change">status</button>
+                </div>
+              </div>
+              <div id="hero-terminal-output" class="p-3.5 font-label text-label-md text-on-surface-variant space-y-1.5 min-h-[116px]">
+                <p class="text-on-surface"><span class="text-primary">$</span> whoami</p>
+                <p>Juan Holguín — Systems Engineering &amp; Product UX.</p>
+                <p>Focus: Scalable web apps, simulation engines &amp; design systems.</p>
+                <p class="text-secondary">→ Press ⌘K anywhere to navigate commands.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Featured Projects (Interactive Case-Study Modules) -->
+      <section id="projects" aria-labelledby="projects-heading" class="flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h2 id="projects-heading" class="font-headline text-headline-lg text-on-surface">Featured Projects</h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Switch between Product &amp; UX and System Architecture inside each case study to inspect both interface craft and underlying engineering.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div role="group" aria-label="Filter projects by category" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter-category="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="inline-flex items-center min-h-[40px] px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span data-design-text-token="label-md">All</span>
+            </button>
+            <button type="button" data-filter-category="fullstack" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="inline-flex items-center min-h-[40px] px-4 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span data-design-text-token="label-md">Full-Stack Web</span>
+            </button>
+            <button type="button" data-filter-category="python" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="inline-flex items-center min-h-[40px] px-4 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span data-design-text-token="label-md">Python &amp; Simulation</span>
+            </button>
+            <button type="button" data-filter-category="ux" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="inline-flex items-center min-h-[40px] px-4 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span data-design-text-token="label-md">UI/UX Systems</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Case-Study Grid -->
+        <div id="architecture" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+          <!-- Project 1: Local Entrepreneurs Commercial Platform -->
+          <article data-project-card data-categories="fullstack" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="flex flex-col gap-4">
+              <header class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span class="font-label text-label-md text-primary">FULL-STACK WEB · 2025</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">Local Entrepreneurs Commercial Platform</h3>
+                </div>
+              </header>
+
+              <!-- Interactive Mode Switcher -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" data-project-tabs>
+                <div role="tablist" aria-label="View mode for Local Entrepreneurs Platform" class="grid grid-cols-2 p-1 rounded-DEFAULT bg-surface-container-low border border-outline-variant gap-1">
+                  <button role="tab" aria-selected="true" data-tab-target="ux" class="min-h-[36px] px-3 py-1.5 rounded-sm bg-surface-container-highest text-on-surface font-body text-label-lg transition-colors duration-state-change">Product &amp; UX</button>
+                  <button role="tab" aria-selected="false" data-tab-target="arch" class="min-h-[36px] px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg hover:text-on-surface transition-colors duration-state-change">System Architecture</button>
+                </div>
+
+                <!-- Preview Frame: Product & UX -->
+                <div role="tabpanel" data-tab-panel="ux" class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-on-surface">El Poblado · 24 Verified Merchants</span>
+                    <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Maps Active</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <div class="col-span-2 p-3 rounded-sm bg-surface-container border border-outline-variant flex flex-col justify-between gap-2">
+                      <div class="flex items-center justify-between">
+                        <span class="font-title text-title-md text-on-surface">Taller Café Sur</span>
+                        <span class="font-label text-label-md text-primary">0.4 km</span>
+                      </div>
+                      <p class="font-body text-body-sm text-on-surface-variant">Artisanal roastery · Direct order</p>
+                      <span class="inline-flex items-center gap-1 font-label text-label-md text-primary">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chat</span>
+                        WhatsApp Checkout
+                      </span>
+                    </div>
+                    <div class="p-3 rounded-sm bg-surface-container-high border border-outline-variant flex flex-col items-center justify-center gap-1 text-center">
+                      <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">pin_drop</span>
+                      <span class="font-label text-label-md text-on-surface-variant">Geo-Cluster</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preview Frame: System Architecture -->
+                <div role="tabpanel" data-tab-panel="arch" hidden class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-secondary">REAL-TIME DATA PIPELINE</span>
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">~42ms read</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 font-label text-label-md">
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Vercel Edge UI</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-primary text-on-primary-container text-center flex-1">Firestore + Auth</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Maps + WA Deep Link</div>
+                  </div>
+                </div>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                <strong class="text-on-surface font-medium">Problem → Solution:</strong> Local Medellín merchants lacked low-friction digital discovery. Built a geo-indexed storefront directory backed by Firebase real-time sync and one-tap WhatsApp order routing.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Firebase</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Vercel</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Maps API</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">WhatsApp API</span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-3 pt-4 border-t border-outline-variant">
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-body font-medium transition-transform duration-state-change hover:opacity-90 active:scale-[0.98]">
+                <span data-design-text-token="label-lg">Live Demo ↗</span>
+              </a>
+              <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline font-body font-medium transition-colors duration-state-change hover:border-secondary">
+                <span data-design-text-token="label-lg">Source Code</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 2: CityPulse -->
+          <article data-project-card data-categories="python" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="flex flex-col gap-4">
+              <header class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span class="font-label text-label-md text-secondary">PYTHON &amp; SIMULATION · 2025</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">CityPulse — Medellín Traffic Simulator</h3>
+                </div>
+              </header>
+
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" data-project-tabs>
+                <div role="tablist" aria-label="View mode for CityPulse" class="grid grid-cols-2 p-1 rounded-DEFAULT bg-surface-container-low border border-outline-variant gap-1">
+                  <button role="tab" aria-selected="true" data-tab-target="ux" class="min-h-[36px] px-3 py-1.5 rounded-sm bg-surface-container-highest text-on-surface font-body text-label-lg transition-colors duration-state-change">Product &amp; UX</button>
+                  <button role="tab" aria-selected="false" data-tab-target="arch" class="min-h-[36px] px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg hover:text-on-surface transition-colors duration-state-change">System Architecture</button>
+                </div>
+
+                <!-- Preview Frame: Product & UX -->
+                <div role="tabpanel" data-tab-panel="ux" class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-on-surface">Av. El Poblado · Tick 60 FPS</span>
+                    <span class="font-label text-label-md text-primary tabular-nums">142 Agents Active</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2 items-center">
+                    <div class="col-span-3 p-3 rounded-sm bg-surface-container border border-outline-variant flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                        <span class="font-label text-label-md text-on-surface">N-S Phase: GREEN</span>
+                      </div>
+                      <span class="font-label text-label-md text-secondary tabular-nums">Flow 38.4 km/h</span>
+                    </div>
+                    <div class="p-3 rounded-sm bg-surface-container-high border border-outline-variant text-center font-label text-label-md text-primary tabular-nums">
+                      -24% Wait
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preview Frame: System Architecture -->
+                <div role="tabpanel" data-tab-panel="arch" hidden class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-secondary">DISCRETE-EVENT ENGINE</span>
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">O(V log V)</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 font-label text-label-md">
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Road Graph</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-secondary text-on-secondary-container text-center flex-1">Pygame Loop</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Signal FSM</div>
+                  </div>
+                </div>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                <strong class="text-on-surface font-medium">Problem → Solution:</strong> Evaluating intersection bottlenecks in Medellín requires visual telemetry. Engineered a Python &amp; Pygame multi-agent traffic simulator with adaptive signal state machines.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Python 3.12</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Pygame</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Graph Algorithms</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">FSM</span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-3 pt-4 border-t border-outline-variant">
+              <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-body font-medium transition-transform duration-state-change hover:opacity-90 active:scale-[0.98]">
+                <span data-design-text-token="label-lg">Live Demo ↗</span>
+              </a>
+              <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline font-body font-medium transition-colors duration-state-change hover:border-secondary">
+                <span data-design-text-token="label-lg">Source Code</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 3: Ookini -->
+          <article data-project-card data-categories="fullstack ux" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="flex flex-col gap-4">
+              <header class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span class="font-label text-label-md text-primary">FULL-STACK WEB · UI/UX</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">Ookini — Specialty Coffee Experience</h3>
+                </div>
+              </header>
+
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" data-project-tabs>
+                <div role="tablist" aria-label="View mode for Ookini" class="grid grid-cols-2 p-1 rounded-DEFAULT bg-surface-container-low border border-outline-variant gap-1">
+                  <button role="tab" aria-selected="true" data-tab-target="ux" class="min-h-[36px] px-3 py-1.5 rounded-sm bg-surface-container-highest text-on-surface font-body text-label-lg transition-colors duration-state-change">Product &amp; UX</button>
+                  <button role="tab" aria-selected="false" data-tab-target="arch" class="min-h-[36px] px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg hover:text-on-surface transition-colors duration-state-change">System Architecture</button>
+                </div>
+
+                <!-- Preview Frame: Product & UX -->
+                <div role="tabpanel" data-tab-panel="ux" class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-on-surface">Huila Pink Bourbon · 1,850m</span>
+                    <span class="font-label text-label-md text-secondary tabular-nums">Ratio 1:16</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-1">
+                      <span class="font-title text-title-md text-on-surface">Interactive Brew Guide</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">Jasmine · Bergamot · Panela</span>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-DEFAULT bg-surface-container border border-outline-variant font-label text-label-md text-primary tabular-nums">92°C · 2:45</span>
+                  </div>
+                </div>
+
+                <!-- Preview Frame: System Architecture -->
+                <div role="tabpanel" data-tab-panel="arch" hidden class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-secondary">STATIC EDGE DELIVERY</span>
+                    <span class="font-label text-label-md text-primary tabular-nums">100 Lighthouse</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 font-label text-label-md">
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Semantic HTML5</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-primary text-on-primary-container text-center flex-1">ES6+ Brew Engine</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Vercel CDN</div>
+                  </div>
+                </div>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                <strong class="text-on-surface font-medium">Problem → Solution:</strong> Specialty coffee buyers struggle to dial in single-origin lots. Designed an editorial web experience with an interactive brew-ratio calculator and zero-bundle-bloat performance.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">HTML5</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">CSS3 Grid</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">JS ES6+</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Vercel</span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-3 pt-4 border-t border-outline-variant">
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-body font-medium transition-transform duration-state-change hover:opacity-90 active:scale-[0.98]">
+                <span data-design-text-token="label-lg">Live Demo ↗</span>
+              </a>
+              <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline font-body font-medium transition-colors duration-state-change hover:border-secondary">
+                <span data-design-text-token="label-lg">Source Code</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 4: Patitas -->
+          <article data-project-card data-categories="ux" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="flex flex-col gap-4">
+              <header class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span class="font-label text-label-md text-secondary">UI/UX SYSTEMS · FIGMA</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">Patitas — Pet Care UX/UI System</h3>
+                </div>
+              </header>
+
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" data-project-tabs>
+                <div role="tablist" aria-label="View mode for Patitas" class="grid grid-cols-2 p-1 rounded-DEFAULT bg-surface-container-low border border-outline-variant gap-1">
+                  <button role="tab" aria-selected="true" data-tab-target="ux" class="min-h-[36px] px-3 py-1.5 rounded-sm bg-surface-container-highest text-on-surface font-body text-label-lg transition-colors duration-state-change">Product &amp; UX</button>
+                  <button role="tab" aria-selected="false" data-tab-target="arch" class="min-h-[36px] px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg hover:text-on-surface transition-colors duration-state-change">System Architecture</button>
+                </div>
+
+                <!-- Preview Frame: Product & UX -->
+                <div role="tabpanel" data-tab-panel="ux" class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-on-surface">Luna · Golden Retriever (3y)</span>
+                    <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">WCAG AA</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="p-3 rounded-sm bg-surface-container border border-outline-variant">
+                      <span class="font-label text-label-md text-primary">NEXT VACCINE</span>
+                      <p class="font-body text-body-sm text-on-surface mt-0.5">Rabies Booster · 12d</p>
+                    </div>
+                    <div class="p-3 rounded-sm bg-surface-container border border-outline-variant">
+                      <span class="font-label text-label-md text-secondary">VET BOOKING</span>
+                      <p class="font-body text-body-sm text-on-surface mt-0.5">2-Tap Slot Picker</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preview Frame: System Architecture -->
+                <div role="tabpanel" data-tab-panel="arch" hidden class="mt-4 min-h-[192px] flex flex-col justify-between rounded-md bg-surface-container-low border border-outline-variant p-4">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+                    <span class="font-label text-label-md text-secondary">DESIGN SYSTEM TOKENS</span>
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">48 Components</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 font-label text-label-md">
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Color &amp; Type</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-secondary text-on-secondary-container text-center flex-1">Figma Variants</div>
+                    <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">arrow_forward</span>
+                    <div class="px-2.5 py-2 rounded-sm bg-surface-container border border-outline-variant text-on-surface text-center flex-1">Interactive Flows</div>
+                  </div>
+                </div>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                <strong class="text-on-surface font-medium">Problem → Solution:</strong> Pet owners juggle fragmented paper vaccination cards and clinic calls. Crafted a cohesive Figma design system and mobile prototype uniting health timelines and 2-tap vet scheduling.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Figma</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Design Tokens</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">Prototyping</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface-variant">WCAG AA</span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-3 pt-4 border-t border-outline-variant">
+              <a href="https://figma.com" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-body font-medium transition-transform duration-state-change hover:opacity-90 active:scale-[0.98]">
+                <span data-design-text-token="label-lg">Live Demo ↗</span>
+              </a>
+              <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline font-body font-medium transition-colors duration-state-change hover:border-secondary">
+                <span data-design-text-token="label-lg">Source Code</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Capabilities & Stack (Asymmetric Bento Grid) -->
+      <section id="stack" aria-labelledby="stack-heading" class="flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <h2 id="stack-heading" class="font-headline text-headline-lg text-on-surface">Capabilities &amp; Stack</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+            End-to-end product engineering spanning backend data modeling, modern web runtimes, formal software modeling, and visual craft.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- Bento 1: Backend & Logic (7 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card lg:col-span-7 h-full p-6 rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-5 transition-colors duration-state-change hover:border-outline">
+            <header class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-label text-label-md text-primary">01 · DATA &amp; SIMULATION</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">Backend &amp; Logic</h3>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">terminal</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Structured relational schemas, real-time NoSQL listeners, and discrete-event Python engines built for deterministic state transitions.
+            </p>
+            <div class="p-3.5 rounded-DEFAULT bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant flex items-center justify-between gap-2">
+              <span><span class="text-primary">def</span> route_order(merchant_id, geo_hash):</span>
+              <span class="text-secondary">Python · SQL</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">Python</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">Firebase</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">SQL</span>
+            </div>
+          </article>
+
+          <!-- Bento 2: Frontend & Web (5 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card lg:col-span-5 h-full p-6 rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-5 transition-colors duration-state-change hover:border-outline">
+            <header class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-label text-label-md text-secondary">02 · INTERACTIVE WEB</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">Frontend &amp; Web</h3>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">deployed_code</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Accessible semantic markup, fluid CSS Grid architectures, and fast ES6+ interactions deployed globally on Vercel Edge.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">HTML5</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">CSS3</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">JS ES6+</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">Vercel</span>
+            </div>
+          </article>
+
+          <!-- Bento 3: Software Modeling (5 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card lg:col-span-5 h-full p-6 rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-5 transition-colors duration-state-change hover:border-outline">
+            <header class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-label text-label-md text-secondary">03 · SYSTEMS RIGOR</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">Software Modeling</h3>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">account_tree</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Translating complex business workflows into clear domain models, process diagrams, and maintainable modular codebases.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">UML</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">BPMN</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">Clean Code</span>
+            </div>
+          </article>
+
+          <!-- Bento 4: UI/UX & Media (7 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card lg:col-span-7 h-full p-6 rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-5 transition-colors duration-state-change hover:border-outline">
+            <header class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-label text-label-md text-primary">04 · PRODUCT CRAFT</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-1">UI/UX &amp; Media</h3>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">design_services</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Tokenized design systems, WCAG AA contrast discipline, vector illustration, and audiovisual storytelling tailored for technical products.
+            </p>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-2.5 rounded-sm bg-surface-container-low border border-outline-variant text-center font-label text-label-md text-on-surface-variant">12-Col Grid</div>
+              <div class="p-2.5 rounded-sm bg-surface-container-low border border-outline-variant text-center font-label text-label-md text-primary">WCAG AA</div>
+              <div class="p-2.5 rounded-sm bg-surface-container-low border border-outline-variant text-center font-label text-label-md text-secondary">120ms Motion</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">Figma</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">CorelDRAW</span>
+              <span class="px-3 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">Audiovisual</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" aria-labelledby="contact-heading" class="rounded-xl bg-surface-container border border-outline-variant p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3 max-w-xl">
+          <span class="font-label text-label-md text-primary">CONTACT · MEDELLÍN, COLOMBIA</span>
+          <h2 id="contact-heading" class="font-headline text-headline-lg text-on-surface">Let&#39;s build something precise.</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Open to software engineering internships, full-stack product roles, and UI/UX systems collaborations.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="mailto:juan.holguin@example.com" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-DEFAULT bg-primary text-on-primary font-body font-medium transition-transform duration-state-change hover:opacity-90 active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg">Send Email</span>
+          </a>
+          <a href="https://github.com/JuanCHolguin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline font-body font-medium transition-colors duration-state-change hover:border-secondary">
+            <span data-design-text-token="label-lg">GitHub</span>
+          </a>
+          <button type="button" data-open-palette class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-DEFAULT bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline">
+            <span>Command Palette</span>
+            <kbd class="px-1.5 py-0.5 rounded-sm bg-surface-container text-on-surface border border-outline-variant">⌘K</kbd>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-outline-variant py-6 px-6 lg:px-8">
+      <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-label text-label-md text-on-surface-variant">
+        <span>© 2026 Juan Holguín · Medellín, Colombia</span>
+        <span>Built with Precision Dark System · ⌘K Ready</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Visual Command Palette Modal (⌘K) -->
+  <dialog id="command-palette" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="cmd-palette-title" class="w-[calc(100%-32px)] max-w-xl p-0 rounded-lg bg-surface-container border border-outline text-on-surface">
+    <header class="flex items-center gap-3 px-4 py-3 border-b border-outline-variant">
+      <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">search</span>
+      <input id="cmd-palette-input" type="text" placeholder="Jump to project, stack, or action..." aria-label="Search commands" class="w-full bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:ring-0 focus:outline-none">
+      <h2 id="cmd-palette-title" class="sr-only">Command Palette</h2>
+      <button type="button" data-close-palette aria-label="Close Command Palette" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+        <span class="font-label text-label-md">ESC</span>
+      </button>
+    </header>
+
+    <div id="cmd-palette-list" class="p-2 max-h-80 overflow-y-auto flex flex-col gap-1">
+      <button type="button" data-cmd-action="#projects" class="w-full flex items-center justify-between px-3 py-2.5 rounded-DEFAULT text-left hover:bg-surface-container-high transition-colors duration-state-change">
+        <span class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">folder_open</span>
+          <span class="font-body text-body-md text-on-surface">View Featured Projects</span>
+        </span>
+        <span class="font-label text-label-md text-on-surface-variant">Section</span>
+      </button>
+      <button type="button" data-cmd-action="#stack" class="w-full flex items-center justify-between px-3 py-2.5 rounded-DEFAULT text-left hover:bg-surface-container-high transition-colors duration-state-change">
+        <span class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">memory</span>
+          <span class="font-body text-body-md text-on-surface">Inspect Capabilities &amp; Stack</span>
+        </span>
+        <span class="font-label text-label-md text-on-surface-variant">Bento</span>
+      </button>
+      <button type="button" data-cmd-action="#contact" class="w-full flex items-center justify-between px-3 py-2.5 rounded-DEFAULT text-left hover:bg-surface-container-high transition-colors duration-state-change">
+        <span class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">mail</span>
+          <span class="font-body text-body-md text-on-surface">Contact / Hire Juan Holguín</span>
+        </span>
+        <span class="font-label text-label-md text-on-surface-variant">Action</span>
+      </button>
+      <button type="button" data-cmd-filter="python" class="w-full flex items-center justify-between px-3 py-2.5 rounded-DEFAULT text-left hover:bg-surface-container-high transition-colors duration-state-change">
+        <span class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">terminal</span>
+          <span class="font-body text-body-md text-on-surface">Filter: CityPulse (Python &amp; Simulation)</span>
+        </span>
+        <span class="font-label text-label-md text-on-surface-variant">Filter</span>
+      </button>
+    </div>
+
+    <footer class="flex items-center justify-between px-4 py-2.5 border-t border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface-variant">
+      <span>↑↓ Navigate · ↵ Select</span>
+      <span>Juan Holguín Portfolio</span>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      // Spotlight cursor tracking on cards
+      document.querySelectorAll('.spotlight-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Interactive hero terminal commands
+      var termOut = document.getElementById('hero-terminal-output');
+      var termCommands = {
+        whoami: [
+          '<p class="text-on-surface"><span class="text-primary">$</span> whoami</p>',
+          '<p>Juan Holguín — Systems Engineering &amp; Product UX.</p>',
+          '<p>Focus: Scalable web apps, simulation engines &amp; design systems.</p>',
+          '<p class="text-secondary">→ Press ⌘K anywhere to navigate commands.</p>'
+        ],
+        stack: [
+          '<p class="text-on-surface"><span class="text-primary">$</span> stack --core</p>',
+          '<p>Backend: Python 3.12, Firebase, SQL, UML/BPMN</p>',
+          '<p>Frontend: HTML5, CSS3, JS ES6+, Vercel Edge</p>',
+          '<p class="text-primary">Design: Figma, CorelDRAW, Tokenized Systems</p>'
+        ],
+        status: [
+          '<p class="text-on-surface"><span class="text-primary">$</span> ping medellin.co</p>',
+          '<p>Location: Medellín, Colombia (UTC-5) · 18ms</p>',
+          '<p class="text-primary">Availability: Open for Software &amp; Product Roles</p>',
+          '<p class="text-on-surface-variant">GitHub: @JuanCHolguin · 4 active case studies</p>'
+        ]
+      };
+      document.querySelectorAll('[data-term-cmd]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-term-cmd');
+          if (termOut && termCommands[cmd]) {
+            termOut.innerHTML = termCommands[cmd].join('');
+          }
+        });
+      });
+
+      // Project card mode switcher (Product & UX vs System Architecture)
+      document.querySelectorAll('[data-project-tabs]').forEach(function (tabRoot) {
+        var tabs = tabRoot.querySelectorAll('[role="tab"]');
+        var panels = tabRoot.querySelectorAll('[role="tabpanel"]');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var target = tab.getAttribute('data-tab-target');
+            tabs.forEach(function (t) {
+              var active = t === tab;
+              t.setAttribute('aria-selected', active ? 'true' : 'false');
+              t.classList.toggle('bg-surface-container-highest', active);
+              t.classList.toggle('text-on-surface', active);
+              t.classList.toggle('text-on-surface-variant', !active);
+            });
+            panels.forEach(function (p) {
+              p.hidden = p.getAttribute('data-tab-panel') !== target;
+            });
+          });
+        });
+      });
+
+      // Category filter pills
+      var filterButtons = document.querySelectorAll('[data-filter-category]');
+      var projectCards = document.querySelectorAll('[data-project-card]');
+      function applyFilter(cat) {
+        filterButtons.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-filter-category') === cat;
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          btn.classList.toggle('bg-primary-container', isMatch);
+          btn.classList.toggle('text-on-primary-container', isMatch);
+          btn.classList.toggle('border-primary', isMatch);
+          btn.classList.toggle('bg-surface-container', !isMatch);
+          btn.classList.toggle('text-on-surface-variant', !isMatch);
+          btn.classList.toggle('border-outline-variant', !isMatch);
+        });
+        projectCards.forEach(function (card) {
+          var cats = (card.getAttribute('data-categories') || '').split(' ');
+          card.hidden = cat !== 'all' && cats.indexOf(cat) === -1;
+        });
+      }
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter-category'));
+        });
+      });
+
+      // Command Palette Modal (⌘K)
+      var palette = document.getElementById('command-palette');
+      var paletteInput = document.getElementById('cmd-palette-input');
+      function openPalette() {
+        if (palette && typeof palette.showModal === 'function') {
+          palette.showModal();
+          if (paletteInput) {
+            paletteInput.value = '';
+            paletteInput.focus();
+          }
+        }
+      }
+      document.querySelectorAll('[data-open-palette]').forEach(function (btn) {
+        btn.addEventListener('click', openPalette);
+      });
+      document.querySelectorAll('[data-close-palette]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (palette) palette.close();
+        });
+      });
+      if (palette) {
+        palette.addEventListener('click', function (e) {
+          if (e.target === palette) palette.close();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (palette && palette.open) palette.close();
+          else openPalette();
+        }
+      });
+      document.querySelectorAll('[data-cmd-action]').forEach(function (item) {
+        item.addEventListener('click', function () {
+          var target = document.querySelector(item.getAttribute('data-cmd-action'));
+          if (palette) palette.close();
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      document.querySelectorAll('[data-cmd-filter]').forEach(function (item) {
+        item.addEventListener('click', function () {
+          var cat = item.getAttribute('data-cmd-filter');
+          if (palette) palette.close();
+          applyFilter(cat);
+          var proj = document.getElementById('projects');
+          if (proj) proj.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
