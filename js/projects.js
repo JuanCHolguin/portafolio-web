@@ -13,6 +13,7 @@ const PROJECTS = [
     category: 'fullstack',
     year: '2026',
     accent: 'primary',
+    logo: './assets/img/veterinaria/ruta-logo.png',
     categoryLabel: {
       es: 'WEB FULL-STACK · 2026',
       en: 'FULL-STACK WEB · 2026',
@@ -95,6 +96,7 @@ const PROJECTS = [
     categories: ['python', 'fullstack'],
     year: '2026',
     accent: 'secondary',
+    logo: './assets/img/veterinaria/no-caiga-pues-logo.png',
     categoryLabel: {
       es: 'WEB APP EDUCATIVA · FLASK · 2026',
       en: 'EDUCATIONAL WEB APP · FLASK · 2026',
@@ -177,6 +179,7 @@ const PROJECTS = [
     year: '2026',
     accent: 'primary',
     collapsible: true,
+    logo: '',
     categoryLabel: {
       es: 'DISEÑO GRÁFICO PUBLICITARIO · UI/UX · GUARDERÍA Y TRANSPORTE',
       en: 'ADVERTISING GRAPHIC DESIGN · UI/UX · DAYCARE & PICKUP',
@@ -318,6 +321,7 @@ const PROJECTS = [
     category: 'ux',
     year: '2025',
     accent: 'primary',
+    logo: '',
     categoryLabel: {
       es: 'WEB FULL-STACK · UI/UX',
       en: 'FULL-STACK WEB · UI/UX',

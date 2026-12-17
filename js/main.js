@@ -33,7 +33,6 @@
     langToggle: document.getElementById('lang-toggle'),
     langIndicators: document.querySelectorAll('[data-lang-indicator]'),
     themeToggle: document.getElementById('theme-toggle'),
-    themeIcon: document.getElementById('theme-toggle-icon'),
     heroSystemsCount: document.getElementById('hero-systems-count'),
     terminalOutput: document.getElementById('hero-terminal-output'),
     terminalButtons: document.querySelectorAll('[data-term-cmd]'),
@@ -124,9 +123,8 @@
   }
 
   function updateThemeToggleUI() {
-    if (!dom.themeToggle || !dom.themeIcon) return;
+    if (!dom.themeToggle) return;
     const isLight = state.theme === 'light';
-    dom.themeIcon.textContent = isLight ? 'dark_mode' : 'light_mode';
     dom.themeToggle.setAttribute('aria-pressed', String(isLight));
     dom.themeToggle.setAttribute(
       'aria-label',
@@ -472,6 +470,10 @@
     const title = escapeHtml(pickLocalized(project.title, lang));
     const categoryLabel = escapeHtml(pickLocalized(project.categoryLabel, lang));
     const summary = escapeHtml(pickLocalized(project.summary, lang));
+    const logoSrc = (project.logo || '').trim();
+    const logoHtml = logoSrc
+      ? `<img src="${escapeHtml(logoSrc)}" alt="" class="project-title-logo" data-project-logo loading="lazy">`
+      : '';
     const stackHtml = (project.stack || [])
       .map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`)
       .join('');
@@ -481,7 +483,10 @@
         <div class="project-card-body">
           <header>
             <span class="project-eyebrow ${eyebrowClass}">${categoryLabel}</span>
-            <h3 class="project-title">${title}</h3>
+            <div class="project-title-row">
+              ${logoHtml}
+              <h3 class="project-title">${title}</h3>
+            </div>
           </header>
 
           <div data-project-tabs="${escapeHtml(project.id)}">
@@ -884,6 +889,23 @@
   function handleImageError(img) {
     if (!(img instanceof HTMLImageElement)) return;
     const rawSrc = img.getAttribute('src') || '';
+
+    if (img.hasAttribute('data-project-logo')) {
+      if (img.dataset.retried !== 'true') {
+        img.dataset.retried = 'true';
+        if (rawSrc.includes('./assets/img/veterinaria/')) {
+          img.setAttribute('src', rawSrc.replace('./assets/img/veterinaria/', './assets/img/'));
+          return;
+        }
+        if (rawSrc.includes('./assets/img/')) {
+          img.setAttribute('src', rawSrc.replace('./assets/img/', './assets/img/veterinaria/'));
+          return;
+        }
+      }
+      img.hidden = true;
+      img.style.display = 'none';
+      return;
+    }
 
     if (img.dataset.retried !== 'true') {
       if (rawSrc.includes('./assets/')) {

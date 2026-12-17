@@ -359,13 +359,16 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.375rem;
-  height: 2.375rem;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border-radius: var(--radius-full);
   background-color: var(--bg-surface-high);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: color var(--duration-state) var(--ease-state),
               border-color var(--duration-state) var(--ease-state),
               background-color var(--duration-state) var(--ease-state);
@@ -375,6 +378,36 @@ button {
   color: var(--text-primary);
   border-color: var(--border-outline);
   background-color: var(--bg-surface-highest);
+}
+
+.theme-icon {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-moon {
+  display: block;
+}
+
+.lang-toggle,
+.palette-trigger {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+@media (max-width: 419px) {
+  .palette-trigger .kbd-badge {
+    display: none;
+  }
 }
 
 /* Command Palette Button */
@@ -934,6 +967,24 @@ button {
   text-transform: uppercase;
 }
 
+.project-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.25rem;
+}
+
+.project-title-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-high);
+  border: 1px solid var(--border-subtle);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
 .project-title {
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
@@ -942,6 +993,10 @@ button {
   letter-spacing: -0.25px;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+.project-title-row .project-title {
+  margin-top: 0;
 }
 
 /* Card Internal Mode Switcher (Product/UX vs Architecture) */
