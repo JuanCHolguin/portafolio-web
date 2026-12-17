@@ -472,7 +472,9 @@
     const summary = escapeHtml(pickLocalized(project.summary, lang));
     const logoSrc = (project.logo || '').trim();
     const logoHtml = logoSrc
-      ? `<img src="${escapeHtml(logoSrc)}" alt="" class="project-title-logo" data-project-logo loading="lazy">`
+      ? `<div class="project-logo-banner">
+          <img src="${escapeHtml(logoSrc)}" alt="${title}" class="project-logo-img" data-project-logo loading="lazy">
+        </div>`
       : '';
     const stackHtml = (project.stack || [])
       .map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`)
@@ -481,12 +483,10 @@
     return `
       <article class="spotlight-card project-card" data-project-id="${escapeHtml(project.id)}" data-category="${escapeHtml(project.category)}">
         <div class="project-card-body">
-          <header>
+          <header class="project-card-header">
             <span class="project-eyebrow ${eyebrowClass}">${categoryLabel}</span>
-            <div class="project-title-row">
-              ${logoHtml}
-              <h3 class="project-title">${title}</h3>
-            </div>
+            ${logoHtml}
+            <h3 class="project-title">${title}</h3>
           </header>
 
           <div data-project-tabs="${escapeHtml(project.id)}">
@@ -902,8 +902,11 @@
           return;
         }
       }
+      const banner = img.closest('.project-logo-banner');
+      if (banner) {
+        banner.hidden = true;
+      }
       img.hidden = true;
-      img.style.display = 'none';
       return;
     }
 

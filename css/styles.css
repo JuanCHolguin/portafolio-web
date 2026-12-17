@@ -967,36 +967,49 @@ button {
   text-transform: uppercase;
 }
 
-.project-title-row {
+.project-card-header {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.625rem;
-  margin-top: 0.25rem;
 }
 
-.project-title-logo {
-  width: 28px;
-  height: 28px;
+.project-logo-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-low);
+  border: 1px solid var(--border-subtle);
+}
+
+.project-logo-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 64px;
+  max-height: 72px;
   object-fit: contain;
   border-radius: var(--radius-sm);
-  background-color: var(--bg-surface-high);
-  border: 1px solid var(--border-subtle);
-  padding: 2px;
-  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .project-logo-img {
+    height: 76px;
+    max-height: 84px;
+  }
 }
 
 .project-title {
-  margin: 0.25rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1.75rem;
   letter-spacing: -0.25px;
   font-weight: 600;
   color: var(--text-primary);
-}
-
-.project-title-row .project-title {
-  margin-top: 0;
 }
 
 /* Card Internal Mode Switcher (Product/UX vs Architecture) */
